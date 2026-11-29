@@ -36,6 +36,8 @@ export type Block =
   | { type: 'flow'; without: FlowNode[]; with: FlowNode[]; withoutResult: string; withResult: string; labels?: [string, string] }
   | { type: 'versus'; options: { name: string; verdict: string; chosen?: boolean; points: string[] }[] }
   | { type: 'metrics'; items: { metric: string; why: string }[] }
+  | { type: 'bridge'; start: string; end: string; total?: number; items: { label: string; value: number; note?: string }[] }
+  | { type: 'tree'; nodes: { label: string; value: number; level: number; note?: string; key?: boolean }[] }
   | { type: 'live'; items: { title: string; body: string; url: string; password?: string }[] }
   | { type: 'docs'; items: { title: string; kind: string; pages: number; body: string; covers: string[]; points: string[]; file: string }[] }
   | { type: 'stats'; items: { value: string; label: string }[] }
@@ -748,6 +750,159 @@ export const work: CaseStudy[] = [
         blocks: [
           { type: 'kpis', items: [{ value: '3.0%', label: 'Conversion (from 1.8%)' }, { value: '5+', label: 'Wholesale enquiries / month' }, { value: '$140K', label: 'Annual revenue (approx.)' }, { value: '0', label: 'Code to add a product' }] },
           { type: 'p', text: 'Conversion rose from ==1.8% to 3.0%== after rebuilding the discovery, evaluation and checkout journey, and the trade programme now brings ==5+ wholesale enquiries a month==.' },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'marketplace-mbr',
+    name: 'Amazon MBR',
+    title: 'Why revenue fell 8.6%, *and what May should do*',
+    kicker: 'Amazon India · Wellness brand · Growth analysis',
+    category: 'E-commerce',
+    status: 'Complete',
+    year: '2026',
+    summary: 'A monthly business review for an Ayurvedic brand on Amazon: a driver tree that explains every rupee of the drop, a May forecast and an automated pipeline.',
+    intro: 'Revenue fell 8.6% from March to April and ads looked less efficient. I built a driver tree that explains the whole drop with no gap, tested each cause against two sources, and turned it into a May plan.',
+    tags: ['Driver tree', 'MECE', 'Forecasting', 'Amazon Ads', 'Python', 'AI-assisted'],
+    meta: [
+      { label: 'Role', value: 'Growth analyst · CRO Strategist' },
+      { label: 'Channel', value: 'Amazon India (Vendor + Seller Central)' },
+      { label: 'Tools', value: 'Python, Sheets formulas, Claude' },
+      { label: 'Output', value: 'MBR, May plan, workbook, pipeline' },
+    ],
+    tone: ['#ece9e1', '#3f6b4a'],
+    facts: {
+      problem: 'Revenue down 8.6%, ROAS down, and a +15% target for May on the same budget.',
+      built: 'A MECE driver tree, a cause bridge, ranked hypotheses and a driver-based forecast.',
+      outcome: 'Stock-outs, not ads, explained most of the drop; May plan commits +13% at lower TACoS.',
+      highlights: [
+        { value: '100%', label: 'of the drop explained' },
+        { value: '180/180', label: 'figures traced to source' },
+        { value: '+13%', label: 'May growth committed' },
+      ],
+    },
+    chapters: [
+      {
+        id: 'question',
+        kicker: 'The question',
+        title: 'Revenue fell. *Was it really the ads?*',
+        blocks: [
+          { type: 'p', text: 'March to April, revenue fell ==8.6%==, ROAS slipped from 2.43 to 2.23 and TACoS rose from 16.0% to 17.6%. The easy story was “ads got worse”. Leadership also wanted ==+15% in May on the same budget==.' },
+          { type: 'kpis', items: [{ value: '-8.6%', label: 'Revenue vs March' }, { value: '2.23', label: 'ROAS (from 2.43)' }, { value: '17.6%', label: 'TACoS (from 16.0%)' }, { value: '+0.9%', label: 'Ad spend' }] },
+          { type: 'goal', text: 'Explain **every rupee** of the drop, find **what can be fixed**, and give an **honest May forecast**.' },
+        ],
+      },
+      {
+        id: 'tree',
+        kicker: 'Driver tree',
+        title: 'Split until the data *can’t go further.*',
+        blocks: [
+          { type: 'p', text: 'Revenue = days × visitors × conversion × price, split ==product by product== with an exact log-mean method, so every level adds up to its parent and ==nothing is left unexplained==.' },
+          {
+            type: 'tree',
+            nodes: [
+              { label: 'Revenue change, March → April', value: -8.6, level: 0 },
+              { label: 'Calendar: April has one fewer day', value: -3.2, level: 1 },
+              { label: 'Sales per day', value: -5.4, level: 1 },
+              { label: 'Vendor Central (~90% of revenue)', value: -7.7, level: 2 },
+              { label: 'Seller Central', value: 2.3, level: 2 },
+              { label: 'Conversion: visitors came, fewer bought', value: -5.7, level: 3, key: true },
+              { label: 'Visitors: up 5%, but to cheaper products', value: -0.4, level: 3 },
+              { label: 'Price: each product’s own price rose', value: 1.1, level: 3 },
+              { label: 'Products started or stopped', value: -0.4, level: 3 },
+            ],
+          },
+          { type: 'why', text: 'Two paradoxes: ==visitors rose but revenue per visitor fell==, and the average price fell only because of mix, while ==each product’s own price went up==.' },
+        ],
+      },
+      {
+        id: 'causes',
+        kicker: 'Root causes',
+        title: 'April wasn’t weak, *it ran out of stock.*',
+        blocks: [
+          { type: 'p', text: 'A cause bridge puts each product-day in ==exactly one box==. Until 22 April, products with stock were selling ==7.1% more per day== than in March.' },
+          {
+            type: 'bridge',
+            start: 'March',
+            end: 'April',
+            total: -8.6,
+            items: [
+              { label: 'One fewer day', value: -3.2, note: '30 vs 31 days' },
+              { label: 'Stock-outs', value: -7.3, note: '3.9% of product-days' },
+              { label: 'Ad outage', value: -2.5, note: '23–30 April' },
+              { label: 'Underlying growth', value: 4.5, note: 'in-stock, 1–22 April' },
+            ],
+          },
+          {
+            type: 'table',
+            rows: [
+              ['Stock-outs', 'Inventory, sales and search share all fall together'],
+              ['Ad outage', 'Live campaigns dropped from 500 to 55 in one day'],
+              ['Demand', 'Market purchases up 8%; our purchase share slipped'],
+              ['Ad efficiency', '30% of spend sat at ROAS below 1'],
+            ],
+          },
+          { type: 'p', text: 'Every cause was checked against ==at least two independent sources==, and stock-outs stay the largest cause at 5, 7 or 10-day thresholds.' },
+        ],
+      },
+      {
+        id: 'hypotheses',
+        kicker: 'Where the data stops',
+        title: 'Four hypotheses, *ranked by cost to test.*',
+        blocks: [
+          {
+            type: 'metrics',
+            items: [
+              { metric: 'H1 · Outage was a spend cap', why: 'Both stops hit at the same month-to-date spend. Test: billing history, 15 minutes. First.' },
+              { metric: 'H2 · Late restock orders', why: 'Stock ran down all month with no inbound. Test: the purchase-order report.' },
+              { metric: 'H3 · Mislabelled ads, not waste', why: 'Ad clicks exceed page views on one account. Test: featured-offer check, 1 hour.' },
+              { metric: 'H4 · Discount cuts hurt heroes', why: 'Products cut 2+ points lost 16% conversion. Test: a 2-week price test.' },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'plan',
+        kicker: 'May plan',
+        title: 'An honest answer *to +15%.*',
+        blocks: [
+          { type: 'p', text: 'The two targets ==contradict each other== on April’s budget: +15% revenue implies TACoS of 15.3%, and TACoS 15% needs +17.6%. So I built the forecast from the drivers, not from a single growth rate.' },
+          { type: 'kpis', items: [{ value: '+12.1%', label: 'Base forecast' }, { value: '+13.3%', label: 'Committed' }, { value: '14.7%', label: 'TACoS committed' }, { value: '2.85', label: 'ROAS committed' }] },
+          {
+            type: 'journey',
+            steps: [
+              { stage: 'Day 1', question: 'Why did ads stop?', fix: 'Fix the cap; alert if spend is low by noon' },
+              { stage: 'Week 1', question: 'Can we restock heroes?', fix: 'Escalate orders; ads only above 14 days of stock' },
+              { stage: 'Budget', question: 'Where do we cut?', fix: 'Remove ROAS-below-1 ads first, not an even trim' },
+              { stage: 'Test', question: 'Did the discount cut hurt?', fix: '2-week price test on the hero oil' },
+            ],
+          },
+          { type: 'why', text: '+15% is possible only if the heroes are ==restocked by 3 May==; every day later costs about ==0.4% of monthly revenue==.' },
+        ],
+      },
+      {
+        id: 'automation',
+        kicker: 'How I built it',
+        title: 'Code computes, *the report only reads.*',
+        blocks: [
+          { type: 'p', text: 'A pipeline turns the five raw exports into the workbook, charts and PDFs in ==30 seconds==, and stops if any check fails. I used ==Claude== for code and drafts, and verified every number.' },
+          {
+            type: 'stats',
+            items: [
+              { value: '25', label: 'data-cleaning checks, re-run on every build' },
+              { value: '28', label: 'workbook checks: every branch adds up' },
+              { value: '180', label: 'figures in the PDFs traced to a cell' },
+            ],
+          },
+          {
+            type: 'table',
+            rows: [
+              ['Data issues fixed', 'Split rows, a corrupt discount column, double-counted ad sales'],
+              ['AI corrected', 'Wrong incremental ROAS (3.25 → 1.76) caught by a sanity check'],
+              ['Validated', 'Backtested on 3 past periods; beats “last month + x%”'],
+            ],
+          },
         ],
       },
     ],

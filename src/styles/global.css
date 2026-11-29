@@ -3259,3 +3259,36 @@ button.btn { font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; 
   .press { height: 24px; padding: 0 9px !important; gap: 6px !important; }
   .press__label { font-size: 8px !important; }
 }
+
+/* waterfall bridge */
+.bridge { display: grid; gap: 2px; margin-top: 4px; border-top: 1px solid var(--line); }
+.bridge__row { display: grid; grid-template-columns: minmax(150px, 1.1fr) 2fr 72px; align-items: center; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.bridge__label { display: grid; gap: 2px; font-size: 15.5px; color: var(--ink); }
+.bridge__label em { font-style: normal; font-size: 12.5px; color: var(--ink-3); }
+.bridge__track { position: relative; height: 12px; }
+.bridge__track::before { content: ''; position: absolute; left: 50%; top: -6px; bottom: -6px; width: 1px; background: var(--line); }
+.bridge__bar { position: absolute; top: 0; height: 100%; border-radius: 3px; }
+.bridge__bar.is-neg { right: 50%; transform-origin: right; background: linear-gradient(90deg, #b5453a, #d98074); }
+.bridge__bar.is-pos { left: 50%; transform-origin: left; background: linear-gradient(90deg, #6f9e88, #3f7a63); }
+.bridge__val { text-align: right; font-family: var(--serif); font-style: italic; font-size: 20px; font-variant-numeric: tabular-nums; }
+.bridge__val.is-neg, .dtree__val.is-neg { color: #a63d33; }
+.bridge__val.is-pos, .dtree__val.is-pos { color: #2f6b56; }
+.bridge__row--total { border-bottom: 0; border-top: 1px solid var(--ink); }
+.bridge__row--total .bridge__label { font-weight: 500; }
+.bridge__row--total .bridge__val { font-size: 24px; color: var(--ink); }
+/* driver tree */
+.dtree { list-style: none; margin: 4px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.dtree__node { position: relative; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 13px 0 13px calc(var(--lv) * 28px); border-bottom: 1px solid var(--line); }
+.dtree__node:not(.l0)::before { content: ''; position: absolute; left: calc(var(--lv) * 28px - 16px); top: 50%; width: 10px; height: 1px; background: var(--ink-3); }
+.dtree__label { font-size: 15.5px; color: var(--ink-2); }
+.dtree__node.l0 .dtree__label { font-weight: 500; color: var(--ink); }
+.dtree__node.is-key { background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 10%, transparent), transparent 80%); }
+.dtree__node.is-key .dtree__label { color: var(--ink); font-weight: 500; }
+.dtree__val { font-family: var(--serif); font-style: italic; font-size: 19px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 760px) {
+  .bridge__row { grid-template-columns: 1fr 60px; }
+  .bridge__track { grid-column: 1 / -1; grid-row: 2; }
+  .dtree__node { padding-left: calc(var(--lv) * 14px); }
+  .dtree__node:not(.l0)::before { display: none; }
+  .dtree__label { font-size: 14.5px; }
+}

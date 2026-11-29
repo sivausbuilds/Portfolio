@@ -155,6 +155,49 @@ export function BlockView({ block, item }: { block: Block; item: CaseStudy }) {
           ))}
         </div>
       )
+    case 'bridge': {
+      const max = Math.max(...block.items.map((i) => Math.abs(i.value)))
+      const total = block.total ?? block.items.reduce((t, i) => t + i.value, 0)
+      return (
+        <motion.div className="bridge cs-wide" {...reveal}>
+          {block.items.map((it) => (
+            <div key={it.label} className="bridge__row">
+              <span className="bridge__label">
+                {it.label}
+                {it.note && <em>{it.note}</em>}
+              </span>
+              <span className="bridge__track">
+                <motion.span
+                  className={`bridge__bar ${it.value < 0 ? 'is-neg' : 'is-pos'}`}
+                  initial={{ scaleX: 0 }}
+                  whileInView={{ scaleX: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 1.1, ease }}
+                  style={{ width: `${(Math.abs(it.value) / max) * 50}%` }}
+                />
+              </span>
+              <span className={`bridge__val ${it.value < 0 ? 'is-neg' : 'is-pos'}`}>{it.value > 0 ? '+' : ''}{it.value.toFixed(1)}%</span>
+            </div>
+          ))}
+          <div className="bridge__row bridge__row--total">
+            <span className="bridge__label">{block.start} → {block.end}</span>
+            <span className="bridge__track" />
+            <span className="bridge__val">{total > 0 ? '+' : ''}{total.toFixed(1)}%</span>
+          </div>
+        </motion.div>
+      )
+    }
+    case 'tree':
+      return (
+        <motion.ol className="dtree cs-wide" {...reveal}>
+          {block.nodes.map((n) => (
+            <li key={n.label} className={`dtree__node l${n.level} ${n.key ? 'is-key' : ''}`} style={{ ['--lv' as string]: n.level }}>
+              <span className="dtree__label">{n.label}</span>
+              <span className={`dtree__val ${n.value < 0 ? 'is-neg' : 'is-pos'}`}>{n.value > 0 ? '+' : ''}{n.value.toFixed(1)}%</span>
+            </li>
+          ))}
+        </motion.ol>
+      )
     case 'live':
       return (
         <div className="live cs-wide">
