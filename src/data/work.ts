@@ -38,6 +38,8 @@ export type Block =
   | { type: 'metrics'; items: { metric: string; why: string }[] }
   | { type: 'bridge'; start: string; end: string; total?: number; items: { label: string; value: number; note?: string }[] }
   | { type: 'tree'; nodes: { label: string; value: number; level: number; note?: string; key?: boolean }[] }
+  | { type: 'chart'; kind: 'daily' | 'share' | 'scenarios' | 'budget' }
+  | { type: 'deltas'; items: { label: string; a: number; b: number; unit: string; good: boolean; note: string }[] }
   | { type: 'live'; items: { title: string; body: string; url: string; password?: string }[] }
   | { type: 'docs'; items: { title: string; kind: string; pages: number; body: string; covers: string[]; points: string[]; file: string }[] }
   | { type: 'stats'; items: { value: string; label: string }[] }
@@ -789,7 +791,18 @@ export const work: CaseStudy[] = [
         title: 'Revenue fell. *Was it really the ads?*',
         blocks: [
           { type: 'p', text: 'March to April, revenue fell ==8.6%==, ROAS slipped from 2.43 to 2.23 and TACoS rose from 16.0% to 17.6%. The easy story was “ads got worse”. Leadership also wanted ==+15% in May on the same budget==.' },
-          { type: 'kpis', items: [{ value: '-8.6%', label: 'Revenue vs March' }, { value: '2.23', label: 'ROAS (from 2.43)' }, { value: '17.6%', label: 'TACoS (from 16.0%)' }, { value: '+0.9%', label: 'Ad spend' }] },
+          {
+            type: 'deltas',
+            items: [
+              { label: 'Revenue', a: 100, b: 91.4, unit: 'idx', good: false, note: '−8.6%' },
+              { label: 'Page views per day', a: 100, b: 105.1, unit: 'idx', good: true, note: '+5.1%' },
+              { label: 'Conversion', a: 13.5, b: 12.4, unit: '%', good: false, note: '−1.1 pts' },
+              { label: 'ROAS', a: 2.43, b: 2.23, unit: 'x', good: false, note: '−0.20' },
+              { label: 'TACoS', a: 16.0, b: 17.6, unit: '%', good: false, note: '+1.6 pts' },
+              { label: 'Ad spend', a: 100, b: 100.9, unit: 'idx', good: true, note: 'flat' },
+            ],
+          },
+          { type: 'p', text: 'The first clue: ==more people visited, fewer bought==, and ad spend didn’t change. Revenue, views and spend are indexed to March = 100.' },
           { type: 'goal', text: 'Explain **every rupee** of the drop, find **what can be fixed**, and give an **honest May forecast**.' },
         ],
       },
@@ -834,6 +847,8 @@ export const work: CaseStudy[] = [
               { label: 'Underlying growth', value: 4.5, note: 'in-stock, 1–22 April' },
             ],
           },
+          { type: 'chart', kind: 'daily' },
+          { type: 'chart', kind: 'share' },
           {
             type: 'table',
             rows: [
@@ -868,7 +883,10 @@ export const work: CaseStudy[] = [
         title: 'An honest answer *to +15%.*',
         blocks: [
           { type: 'p', text: 'The two targets ==contradict each other== on April’s budget: +15% revenue implies TACoS of 15.3%, and TACoS 15% needs +17.6%. So I built the forecast from the drivers, not from a single growth rate.' },
-          { type: 'kpis', items: [{ value: '+12.1%', label: 'Base forecast' }, { value: '+13.3%', label: 'Committed' }, { value: '14.7%', label: 'TACoS committed' }, { value: '2.85', label: 'ROAS committed' }] },
+          { type: 'chart', kind: 'scenarios' },
+          { type: 'kpis', items: [{ value: '+13.3%', label: 'Revenue committed' }, { value: '14.7%', label: 'TACoS (from 17.6%)' }, { value: '2.85', label: 'ROAS (from 2.23)' }, { value: '−6%', label: 'Ad spend' }] },
+          { type: 'p', text: 'Same budget, ==waste cut first==: ads with ROAS below 1 lose budget, products in stock gain it.' },
+          { type: 'chart', kind: 'budget' },
           {
             type: 'journey',
             steps: [
@@ -902,6 +920,59 @@ export const work: CaseStudy[] = [
               ['AI corrected', 'Wrong incremental ROAS (3.25 → 1.76) caught by a sanity check'],
               ['Validated', 'Backtested on 3 past periods; beats “last month + x%”'],
             ],
+          },
+        ],
+      },
+      {
+        id: 'docs',
+        kicker: 'The documents',
+        title: 'How I report, *in full.*',
+        blocks: [
+          { type: 'p', text: 'Every deliverable, ==anonymised==: brand and product names are replaced with codes, and ₹ values were scaled in the source data. ==Ratios are real.==' },
+          {
+            type: 'docs',
+            items: [
+              {
+                title: 'April MBR',
+                kind: 'Monthly business review',
+                pages: 2,
+                body: 'What changed, why, the driver tree, evidence and five actions, for leadership.',
+                covers: ['/work/marketplace-mbr/docs/1-April-MBR-p1.jpg', '/work/marketplace-mbr/docs/1-April-MBR-p2.jpg'],
+                points: ['Driver tree', 'Cause bridge', 'Hypotheses', 'Actions'],
+                file: '/work/marketplace-mbr/docs/1-April-MBR.pdf',
+              },
+              {
+                title: 'May plan',
+                kind: 'Forecast and budget',
+                pages: 1,
+                body: 'Four scenarios against the target, the ad budget split and an honest answer.',
+                covers: ['/work/marketplace-mbr/docs/2-May-Plan-p1.jpg', '/work/marketplace-mbr/docs/2-May-Plan-p2.jpg'],
+                points: ['Scenarios', 'Backtest', 'Budget split'],
+                file: '/work/marketplace-mbr/docs/2-May-Plan.pdf',
+              },
+              {
+                title: 'Data and method note',
+                kind: 'Data quality and method',
+                pages: 2,
+                body: 'Ten data problems and fixes, the AI mistakes I caught, and how every split reconciles.',
+                covers: ['/work/marketplace-mbr/docs/4-Data-and-Method-Note-p1.jpg', '/work/marketplace-mbr/docs/4-Data-and-Method-Note-p2.jpg'],
+                points: ['Data notes', 'AI corrections', 'MECE checks'],
+                file: '/work/marketplace-mbr/docs/4-Data-and-Method-Note.pdf',
+              },
+              {
+                title: 'Automation',
+                kind: 'How the pipeline works',
+                pages: 1,
+                body: 'Five raw exports to report in 30 seconds, with checks that stop on any failure.',
+                covers: ['/work/marketplace-mbr/docs/5-Automation-How-it-works-p1.jpg', '/work/marketplace-mbr/docs/5-Automation-How-it-works-p2.jpg'],
+                points: ['11 steps', '53 checks', 'Where it can fail'],
+                file: '/work/marketplace-mbr/docs/5-Automation-How-it-works.pdf',
+              },
+            ],
+          },
+          {
+            type: 'links',
+            items: [{ kind: 'Workbook · Excel', title: 'Driver tree workbook', body: 'Live formulas, a Driver tree tab and 28 checks.', href: '/work/marketplace-mbr/docs/3-Workbook.xlsx', cta: 'Download' }],
           },
         ],
       },

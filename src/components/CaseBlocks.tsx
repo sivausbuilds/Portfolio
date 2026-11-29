@@ -6,6 +6,7 @@ import { LiquidGlass } from './LiquidGlass'
 import { AutoVideo, BrowserFrame, PhoneFrame } from './Media'
 import { Rich } from './Rich'
 import { PasswordChip, Unlock } from './Unlock'
+import { BudgetSplit, DailyChart, Deltas, Scenarios, ShareChart } from './Charts'
 import { GradientText } from './GradientText'
 
 const ease = [0.22, 1, 0.36, 1] as const
@@ -131,7 +132,7 @@ export function BlockView({ block, item }: { block: Block; item: CaseStudy }) {
               <a className="doc__preview" href={d.file} target="_blank" rel="noopener noreferrer" aria-label={`Open ${d.title} (PDF)`}>
                 <img className="doc__page doc__page--back" src={d.covers[1]} alt="" loading="lazy" />
                 <img className="doc__page doc__page--front" src={d.covers[0]} alt={`First page of ${d.title}`} loading="lazy" />
-                <span className="doc__badge">PDF · {d.pages} pages</span>
+                <span className="doc__badge">PDF · {d.pages} {d.pages === 1 ? 'page' : 'pages'}</span>
               </a>
               <div className="doc__body">
                 <span className="label">{d.kind}</span>
@@ -198,6 +199,10 @@ export function BlockView({ block, item }: { block: Block; item: CaseStudy }) {
           ))}
         </motion.ol>
       )
+    case 'chart':
+      return block.kind === 'daily' ? <DailyChart /> : block.kind === 'share' ? <ShareChart /> : block.kind === 'scenarios' ? <Scenarios /> : <BudgetSplit />
+    case 'deltas':
+      return <Deltas items={block.items} />
     case 'live':
       return (
         <div className="live cs-wide">
