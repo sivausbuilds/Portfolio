@@ -16,7 +16,7 @@
     Finly, Google Forms, OutX, WhatsApp · full write-ups from Notion
 */
 
-export type Category = 'E-commerce' | 'Product'
+export type Category = 'E-commerce' | 'Product' | 'Growth'
 
 export type Media =
   | { kind: 'video'; src: string; poster?: string }
@@ -761,7 +761,7 @@ export const work: CaseStudy[] = [
     name: 'Amazon MBR',
     title: 'Why revenue fell 8.6%, *and what May should do*',
     kicker: 'Amazon India · Wellness brand · Growth analysis',
-    category: 'E-commerce',
+    category: 'Growth',
     status: 'Complete',
     year: '2026',
     summary: 'A monthly business review for an Ayurvedic brand on Amazon: a driver tree that explains every rupee of the drop, a May forecast and an automated pipeline.',

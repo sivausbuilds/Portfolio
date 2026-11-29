@@ -17,7 +17,7 @@ gsap.registerPlugin(ScrollTrigger)
 
 const ease = [0.22, 1, 0.36, 1] as const
 type Filter = 'All' | Category
-const filters: Filter[] = ['All', 'E-commerce', 'Product']
+const filters: Filter[] = ['All', 'E-commerce', 'Product', 'Growth']
 const pad = (n: number) => String(n).padStart(2, '0')
 
 export function Work() {
