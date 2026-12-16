@@ -1,3 +1,4 @@
+import { navigate } from '../lib/router'
 import { AnimatePresence, LayoutGroup, motion, useInView, animate } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import type { Block, CaseStudy, FlowNode } from '../data/work'
@@ -78,8 +79,9 @@ export function BlockView({ block, item }: { block: Block; item: CaseStudy }) {
             <motion.a
               key={l.href}
               href={l.href}
-              target="_blank"
-              rel="noopener noreferrer"
+              {...(l.href.startsWith('/') && !/\.\w+$/.test(l.href)
+                ? { onClick: (e: React.MouseEvent) => (e.preventDefault(), navigate(l.href)) }
+                : { target: '_blank', rel: 'noopener noreferrer' })}
               className="cs-link"
               {...reveal}
               transition={{ ...reveal.transition, delay: i * 0.06 }}

@@ -84,10 +84,13 @@ export type CaseStudy = {
   chapters: Chapter[]
 }
 
+import { kuralio } from './kuralio'
+
 const VARAK = '/work/varak'
 const OFFNORTH = '/work/offnorth'
 
 export const work: CaseStudy[] = [
+  kuralio,
   {
     slug: 'varak',
     press: 'radio',
@@ -1176,8 +1179,9 @@ export const work: CaseStudy[] = [
     facts: {
       problem: 'Respondents give short answers to open-ended questions, so teams decide on thin evidence.',
       built: 'A feature concept that guides respondents towards useful answers, prioritised with RICE.',
-      outcome: 'Full write-up in progress.',
-      highlights: [{ value: 'RICE', label: 'prioritised' }],
+      outcome: 'The finding became Kuralio, my own voice-first form product, now live.',
+      highlights: [{ value: 'RICE', label: 'prioritised' }, { value: 'Kuralio', label: 'became a product' }],
+      primary: { label: 'See Kuralio', href: 'https://kuralio.vercel.app' },
     },
     chapters: [
       {
@@ -1188,6 +1192,17 @@ export const work: CaseStudy[] = [
           {
             type: 'p',
             text: 'Open-ended questions are where the useful detail lives, and respondents ==give short answers without guidance==. The people reading the data end up deciding on thin evidence.',
+          },
+          {
+            type: 'goal',
+            text: 'This finding didn’t stay a proposal. I built it into **Kuralio**, a product where respondents speak their answers and teams get the why, already sorted.',
+          },
+          {
+            type: 'links',
+            items: [
+              { kind: 'Featured case study', title: 'Kuralio: know the why behind every answer', body: 'How this research became a live product, from PRD to pricing.', href: '/work/kuralio', cta: 'Read' },
+              { kind: 'Live product', title: 'Kuralio', body: 'Try the respondent side in ten seconds.', href: 'https://kuralio.vercel.app', cta: 'Open' },
+            ],
           },
           { type: 'pending', text: 'The research, the feature idea and the RICE scores are being written up.' },
         ],
