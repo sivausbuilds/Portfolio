@@ -140,12 +140,12 @@ export const websites = {
     { name: 'Saga', url: 'https://mysaga.co', tag: 'Shopify store', market: 'Global', note: 'Designed and built end to end', status: 'live', image: '/sites/saga.jpg' },
     { name: 'Purewear', url: 'https://purewear.co', tag: 'Teamwear', market: 'UAE', note: 'Redesign and custom club stores', status: 'live', image: '/sites/purewear.jpg' },
     { name: 'Barqat Elixirs', url: '', tag: 'Shopify store', market: 'UAE', note: 'Designed and built end to end', status: 'live', image: '/sites/barqat.jpg' },
+    { name: 'Signature Artistry', url: 'https://signatureartistry.com', tag: 'Shopify store', market: 'UAE', note: 'Designed and built end to end', status: 'live', image: '/sites/signature.jpg' },
+    { name: 'Blend & Co', url: 'https://blendnco.com', tag: 'Shopify store', market: 'UAE', note: 'Designed and built end to end', status: 'live', image: '/sites/blendandco.jpg' },
     // In development — the preview link and its storefront password are shown on the site
     { name: 'Weavers Town', url: 'https://weaverstown.in', password: 'weaver', tag: 'Shopify store', market: 'India', note: 'Store build in progress', status: 'building', image: '/sites/weaverstown.jpg' },
     { name: 'Suii Cura', url: 'https://suii-cura.myshopify.com', password: 'FDS@1', tag: 'Shopify store', market: '', note: 'Store build in progress', status: 'building', image: '/sites/suiicura.jpg' },
-    { name: 'Blend & Co', url: 'https://blendandco-uae.myshopify.com', password: 'fds1', tag: 'Shopify store', market: 'UAE', note: 'Store build in progress', status: 'building', image: '/sites/blendandco.jpg' },
     { name: 'Solx Uniform', url: 'https://solxuniform.myshopify.com', password: 'fds1', tag: 'Shopify store', market: '', note: 'Store build in progress', status: 'building', image: '/sites/solx.jpg' },
-    { name: 'Signature Artistry', url: 'https://signature-artistry-uae.myshopify.com', password: 'fds1', tag: 'Shopify store', market: 'UAE', note: 'Store build in progress', status: 'building', image: '/sites/signature.jpg' },
     { name: 'Aurëlle by H', url: 'https://aurelle-uae.myshopify.com', password: 'fds1', tag: 'Shopify store', market: 'UAE', note: 'Store build in progress', status: 'building', image: '/sites/aurelle.jpg' },
   ] as Site[],
 }
