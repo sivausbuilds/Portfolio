@@ -1,7 +1,7 @@
 import type { CaseStudy } from './work'
 
 /*
-  Kuralio — own product, founder-led. Every number here comes from the Kuralio PRD,
+  Kuralio — own product, told from the product designer and product manager seat. Every number here comes from the Kuralio PRD,
   the model decision log (AI_MODELS.md) or the live site. Targets are labelled as targets.
 
   Open items (not rendered — fill in when ready):
@@ -16,19 +16,19 @@ export const kuralio: CaseStudy = {
   slug: 'kuralio',
   name: 'Kuralio',
   title: 'Kuralio: know the *why* behind every answer',
-  kicker: 'Own product · Founder · Live SaaS',
+  kicker: 'Own product · Product design & management · Live SaaS',
   category: 'Product',
   status: 'Complete',
   year: '2026',
   summary:
-    'I took one research finding, that people barely type into open-ended questions, and built the company around fixing it: voice-first forms with AI findings, shipped solo from PRD to paying plans.',
+    'I took one research finding, that people barely type into open-ended questions, and designed a product around it: voice-first forms with AI findings, taken from PRD to live paid plans.',
   intro:
     'Open-ended questions are where the “why” lives, and almost nobody answers them properly. I turned that finding into a product: respondents speak instead of type, and teams get tone, themes and the exact phrases that matter, next to their scores. I own all of it: research, strategy, pricing, design and the build.',
   tags: ['0 to 1', 'Product Strategy', 'Pricing & Unit Economics', 'AI Product'],
   meta: [
-    { label: 'Role', value: 'Founder · Product manager, designer and builder' },
+    { label: 'Role', value: 'Product designer & product manager, end to end' },
     { label: 'Type', value: 'Own product · B2B SaaS · 0 to 1' },
-    { label: 'Team', value: 'Solo' },
+    { label: 'Scope', value: 'Research, PRD, UX, UI, pricing and build' },
     { label: 'Status', value: 'Live, free plan open' },
     { label: 'Period', value: 'Dec 2026' },
   ],
@@ -39,7 +39,7 @@ export const kuralio: CaseStudy = {
     built: 'Voice-first forms: respondents speak in any language, and each answer arrives with tone, praise, problems and themes.',
     outcome: 'Live SaaS with a free plan and paid tiers, about $0.006 of AI cost per voice answer, priced for ~78% gross margin on Pro.',
     highlights: [
-      { value: '0 → 1', label: 'solo, research to live SaaS' },
+      { value: '0 → 1', label: 'research to live SaaS, end to end' },
       { value: '$0.006', label: 'AI cost per voice answer' },
       { value: '~78%', label: 'gross margin at full use, Pro' },
     ],
@@ -57,7 +57,7 @@ export const kuralio: CaseStudy = {
         },
         {
           type: 'p',
-          text: 'I asked a bigger question instead: ==is this painful enough to be its own product?== Research and product teams run surveys every week, the scores tell them **what** happened, and the open answers that should tell them **why** are the part nobody reads. So I stopped proposing and started building, as the founder, PM, designer and engineer of one product.',
+          text: 'I asked a bigger question instead: ==is this painful enough to be its own product?== Research and product teams run surveys every week, the scores tell them **what** happened, and the open answers that should tell them **why** are the part nobody reads. So I treated it as a product, not a proposal: I wrote the PRD, designed every screen and built it end to end.',
         },
         {
           type: 'goal',
@@ -114,7 +114,7 @@ export const kuralio: CaseStudy = {
         },
         {
           type: 'why',
-          text: 'Writing down ==who it is not for== mattered as much as who it is for. Every “no” on that list is a quarter of work a solo founder doesn’t have.',
+          text: 'Writing down ==who it is not for== mattered as much as who it is for. Every “no” on that list kept the scope focused on the one job the product has to do well.',
         },
         {
           type: 'feature',
@@ -223,7 +223,7 @@ export const kuralio: CaseStudy = {
       blocks: [
         {
           type: 'p',
-          text: 'As a solo founder, every decision is a trade-off between ==what respondents feel, what teams pay for and what I can run==. These are the ones I’d defend in any review.',
+          text: 'Every product decision here is a trade-off between ==what respondents feel, what teams pay for and what the product can sustain==. These are the ones I’d defend in any review.',
         },
         {
           type: 'table',

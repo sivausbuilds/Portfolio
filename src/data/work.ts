@@ -1179,7 +1179,7 @@ export const work: CaseStudy[] = [
     facts: {
       problem: 'Respondents give short answers to open-ended questions, so teams decide on thin evidence.',
       built: 'A feature concept that guides respondents towards useful answers, prioritised with RICE.',
-      outcome: 'The finding became Kuralio, my own voice-first form product, now live.',
+      outcome: 'The finding became Kuralio, a voice-first form product I designed and built, now live.',
       highlights: [{ value: 'RICE', label: 'prioritised' }, { value: 'Kuralio', label: 'became a product' }],
       primary: { label: 'See Kuralio', href: 'https://kuralio.vercel.app' },
     },
