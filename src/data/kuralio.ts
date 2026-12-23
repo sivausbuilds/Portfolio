@@ -33,6 +33,12 @@ export const kuralio: CaseStudy = {
     { label: 'Period', value: 'Dec 2026' },
   ],
   cover: { kind: 'video', src: `${K}/hero.mp4` },
+  film: {
+    title: 'Kuralio launch film',
+    kicker: 'Launch film',
+    desktop: { src: `${K}/launch.mp4`, poster: `${K}/launch-poster.jpg`, length: '1:10' },
+    mobile: { src: `${K}/launch-tall.mp4`, poster: `${K}/launch-tall-poster.jpg`, length: '0:30' },
+  },
   tone: ['#f6e7dc', '#c2410c'],
   facts: {
     problem: 'Typed open answers come back as “ok” or blank, and someone still has to read and tag every one by hand.',

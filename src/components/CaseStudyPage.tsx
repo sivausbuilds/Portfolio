@@ -17,6 +17,7 @@ import { LiquidGlass } from './LiquidGlass'
 import { AutoVideo, BrowserFrame } from './Media'
 import { plain, Rich } from './Rich'
 import { GradientText } from './GradientText'
+import { FILM_PLAY_EVENT, LaunchFilm } from './LaunchFilm'
 
 gsap.registerPlugin(ScrollTrigger)
 const ease = [0.22, 1, 0.36, 1] as const
@@ -136,6 +137,22 @@ export function CaseStudyPage({ item }: { item: CaseStudy }) {
                   </span>
                 </a>
               )}
+              {item.film && (
+                <LiquidGlass
+                  as="button"
+                  type="button"
+                  className="btn btn--glass cs-filmbtn"
+                  onClick={() => {
+                    scrollTo('#cs-film')
+                    window.dispatchEvent(new Event(FILM_PLAY_EVENT))
+                  }}
+                >
+                  <span className="cs-filmbtn__dot" aria-hidden>
+                    <svg viewBox="0 0 24 24"><path d="M8 5.6v12.8a1 1 0 0 0 1.5.86l10.2-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6Z" fill="currentColor" /></svg>
+                  </span>
+                  Watch the launch film
+                </LiquidGlass>
+              )}
               {item.previews?.map((pv) => (
                 <Unlock key={pv.url} url={pv.url} password={pv.password} className="btn btn--glass-dark cs-pv" label={`${pv.label} (opens the live store)`}>
                   <span className="cs-pv__dot" aria-hidden />
@@ -187,6 +204,22 @@ export function CaseStudyPage({ item }: { item: CaseStudy }) {
         </motion.div>
       </header>
 
+      {item.film && (
+        <motion.div
+          ref={coverRef}
+          role="region"
+          id="cs-film"
+          className="cs-film container"
+          aria-label={item.film.title}
+          initial={{ opacity: 0, y: 60 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1.4, ease, delay: 0.6 }}
+        >
+          <LaunchFilm film={item.film} />
+        </motion.div>
+      )}
+
+      {!item.film && (
       <motion.div ref={coverRef} className="cs-cover container" initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.4, ease, delay: 0.6 }}>
         <motion.div className="cs-cover__frame" style={{ scale: coverScale }}>
           <motion.div className="cs-cover__inner" style={{ y: coverY }}>
@@ -204,6 +237,7 @@ export function CaseStudyPage({ item }: { item: CaseStudy }) {
           </motion.div>
         </motion.div>
       </motion.div>
+      )}
 
       {/* The story in three steps — the outcome card carries the most weight */}
       <section className="cs-glance container" aria-label="At a glance">

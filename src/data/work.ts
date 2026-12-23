@@ -50,6 +50,14 @@ export type Block =
 export type FlowNode = { t: string; kind?: 'bad' | 'ok' | 'ai' | 'break' }
 export type LinkItem = { kind: string; title: string; body?: string; href: string; cta: string }
 
+/** A film with sound, shown first on the case study: 16:9 on desktop, a tall cut on phones. */
+export type Film = {
+  title: string
+  kicker: string
+  desktop: { src: string; poster: string; length: string }
+  mobile: { src: string; poster: string; length: string }
+}
+
 export type Chapter = { id: string; kicker: string; title: string; blocks: Block[] }
 
 export type CaseStudy = {
@@ -79,6 +87,8 @@ export type CaseStudy = {
   }
   /** live pages a reviewer can open; password-protected stores open unlocked */
   previews?: { label: string; url: string; password?: string }[]
+  /** launch film shown first, above the story */
+  film?: Film
   /** press credit shown in the hero */
   press?: 'vogue' | 'radio'
   chapters: Chapter[]
