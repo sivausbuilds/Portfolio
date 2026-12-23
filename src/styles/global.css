@@ -646,6 +646,7 @@ button {
 }
 .hx-feat__card:hover .hx-feat__go { transform: rotate(45deg); }
 .hx-feat__media {
+  position: relative;
   display: block;
   overflow: hidden;
   border-radius: 14px;
@@ -653,6 +654,27 @@ button {
   box-shadow: 0 0 0 1px rgba(15, 43, 37, 0.08), 0 20px 40px -24px rgba(15, 43, 37, 0.45);
 }
 .hx-feat__media video { display: block; width: 100%; aspect-ratio: 1920 / 1048; object-fit: cover; transition: scale 1.2s var(--ease); }
+.hx-feat__film {
+  position: absolute; inset: 0; z-index: 2;
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 8px;
+  padding: 10px; cursor: pointer; border-radius: inherit;
+  background: linear-gradient(180deg, transparent 55%, rgba(40, 10, 2, 0.28));
+  outline: none;
+}
+.hx-feat__filmbtn {
+  --r: 50%;
+  width: 44px; height: 44px; flex: none;
+  color: #1d0d06;
+  box-shadow: 0 10px 24px -8px rgba(40, 10, 2, 0.5);
+  transition: transform 0.5s var(--ease);
+}
+.hx-feat__filmbtn .glass__tint { background: linear-gradient(140deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.4) 60%, rgba(255, 255, 255, 0.6)); }
+.hx-feat__filmbtn .glass__content { display: grid; place-items: center; width: 100%; height: 100%; }
+.hx-feat__filmbtn svg { width: 16px; height: 16px; margin-left: 2px; }
+.hx-feat__film:hover .hx-feat__filmbtn { transform: scale(1.1); }
+.hx-feat__film:focus-visible .hx-feat__filmbtn { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--accent, #c2410c); }
+.hx-feat__filmtag { --r: 999px; }
+.hx-feat__filmtag .glass__content { display: block; padding: 6px 11px; font-size: 11.5px; letter-spacing: 0.04em; color: #1d0d06; white-space: nowrap; }
 .hx-feat__card:hover .hx-feat__media video { scale: 1.04; }
 .hx-feat__title { padding: 4px 4px 0; font-family: var(--serif); font-size: 26px; font-weight: 300; letter-spacing: -0.02em; line-height: 1.1; }
 .hx-feat__meta { display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 0 4px; font-size: 13px; color: var(--ink-2); }

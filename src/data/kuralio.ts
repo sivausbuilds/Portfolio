@@ -38,6 +38,7 @@ export const kuralio: CaseStudy = {
     kicker: 'Launch film',
     desktop: { src: `${K}/launch.mp4`, poster: `${K}/launch-poster.jpg`, length: '1:10' },
     mobile: { src: `${K}/launch-tall.mp4`, poster: `${K}/launch-tall-poster.jpg`, length: '0:30' },
+    preview: `${K}/launch-preview.mp4`,
   },
   tone: ['#f6e7dc', '#c2410c'],
   facts: {

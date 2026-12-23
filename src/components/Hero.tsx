@@ -12,6 +12,7 @@ import ShinyText from './ShinyText'
 import { prefersReducedMotion, scrollTo } from '../lib/smooth'
 import { Arrow } from './Header'
 import { LiquidGlass } from './LiquidGlass'
+import { requestFilmPlay } from './LaunchFilm'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -200,6 +201,12 @@ function Featured() {
     e.preventDefault()
     navigate(`/work/${item.slug}`)
   }
+  const playFilm = (e: React.SyntheticEvent) => {
+    e.preventDefault()
+    e.stopPropagation()
+    requestFilmPlay()
+    navigate(`/work/${item.slug}`)
+  }
 
   return (
     <motion.div
@@ -227,7 +234,26 @@ function Featured() {
             </span>
           </span>
           <span className="hx-feat__media">
-            {item.cover?.kind === 'video' && <AutoVideo src={item.cover.src} />}
+            {item.film?.preview ? <AutoVideo src={item.film.preview} /> : item.cover?.kind === 'video' && <AutoVideo src={item.cover.src} />}
+            {item.film && (
+              <span
+                role="button"
+                tabIndex={0}
+                className="hx-feat__film"
+                aria-label={`Play the ${item.name} launch film with sound`}
+                onClick={playFilm}
+                onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && playFilm(e)}
+              >
+                <LiquidGlass as="span" className="hx-feat__filmbtn">
+                  <svg viewBox="0 0 24 24" aria-hidden>
+                    <path d="M8 5.6v12.8a1 1 0 0 0 1.5.86l10.2-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6Z" fill="currentColor" />
+                  </svg>
+                </LiquidGlass>
+                <LiquidGlass as="span" className="hx-feat__filmtag" interactive={false} refract={false}>
+                  Launch film · {item.film.desktop.length}
+                </LiquidGlass>
+              </span>
+            )}
           </span>
           <span className="hx-feat__title">{item.name}</span>
           <span className="hx-feat__meta">

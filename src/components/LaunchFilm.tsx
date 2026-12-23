@@ -2,10 +2,17 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Film } from '../data/work'
 import { LiquidGlass } from './LiquidGlass'
+import { scrollTo } from '../lib/smooth'
 
 const ease = [0.22, 1, 0.36, 1] as const
 const TALL = '(max-width: 720px)'
 export const FILM_PLAY_EVENT = 'film:play'
+
+/** Set by the home page card: the next film that mounts scrolls into view and plays with sound. */
+let pendingPlay = false
+export const requestFilmPlay = () => {
+  pendingPlay = true
+}
 
 const fmt = (s: number) => {
   if (!Number.isFinite(s)) return '0:00'
@@ -130,6 +137,17 @@ export function LaunchFilm({ film }: { film: Film }) {
   }, [play])
 
   useEffect(() => () => window.clearTimeout(hideTimer.current), [])
+
+  // arrived from the home page card's play button
+  useEffect(() => {
+    if (!pendingPlay) return
+    pendingPlay = false
+    const id = window.setTimeout(() => {
+      scrollTo('#cs-film')
+      play()
+    }, 650)
+    return () => window.clearTimeout(id)
+  }, [play])
 
   const onKey = (e: React.KeyboardEvent) => {
     if ((e.target as HTMLElement).tagName === 'INPUT' && !['k', 'm', 'f'].includes(e.key)) return

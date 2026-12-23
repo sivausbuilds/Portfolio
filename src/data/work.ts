@@ -56,6 +56,8 @@ export type Film = {
   kicker: string
   desktop: { src: string; poster: string; length: string }
   mobile: { src: string; poster: string; length: string }
+  /** short silent loop for the home page card */
+  preview?: string
 }
 
 export type Chapter = { id: string; kicker: string; title: string; blocks: Block[] }
