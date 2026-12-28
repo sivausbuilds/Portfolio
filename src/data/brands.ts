@@ -6,7 +6,7 @@ import type { CaseStudy } from './work'
 
   Add another brand: write a Brand below, give it a `world` (see BrandArt.tsx for the hero and signature scenes),
   put its files in /public/work/<slug>, and add it to `brands`.
-  Swap a launch film: replace the files named in `film`, both cuts, and update `length`.
+  Swap a launch film: replace the files named in `film`, update `length`, and redo the stills in `story`.
 */
 
 export type Swatch = {
@@ -22,9 +22,12 @@ export type Brand = {
   world: 'kuralio' | 'vizhabook'
   /** one sentence under the logo in the hero */
   line: string
+  /** the launch film in stills; `at` is the second it plays from */
+  story: { title: string; body: string; frames: { src: string; at: number; note: string; big?: boolean }[] }
   idea: { title: string; body: string; parts: { title: string; body: string }[] }
-  logo: { title: string; body: string; mark: string; mono: string; icon: string; clear: string; min: string }
-  palette: { title: string; body: string; swatches: Swatch[] }
+  /** `sum`: the pieces the symbol is made of, then the symbol. `size` is height in % of the tile */
+  logo: { title: string; body: string; mark: string; mono: string; icon: string; clear: string; min: string; sum: { name: string; src: string; size: number }[] }
+  palette: { title: string; body: string; swatches: Swatch[]; pairs: { ground: string; text: string; words: string; use: string }[] }
   type: {
     title: string
     body: string
@@ -33,6 +36,9 @@ export type Brand = {
     scripts?: { lang: string; name: string; word: string }[]
   }
   signature: { title: string; body: string }
+  people?: { title: string; body: string; cast: { who: 'founder' | 'mother' | 'daughter' | 'worker'; title: string; after: string }[] }
+  /** Google Play artwork */
+  store?: { title: string; body: string; icon: string; feature: string; shots: { src: string; alt: string }[] }
   use: { title: string; body: string }
   voice: { title: string; pairs: { say: string; not: string }[] }
 }
@@ -49,9 +55,9 @@ export const brands: CaseStudy[] = [
     category: 'Branding',
     status: 'Complete',
     year: '2026',
-    summary: 'Identity for a function rental app: a tent that is also an open account book, wedding plum, lamp gold and a launch film.',
+    summary: 'Identity for a function rental app: a tent that is also an open account book, wedding plum, lamp gold, a launch film and the Google Play set.',
     intro: 'The brand behind the app for tent houses and function rental shops.',
-    tags: ['Logo', 'Colour & type', 'Launch film'],
+    tags: ['Logo', 'Launch film', 'Google Play'],
     meta: [
       { label: 'Role', value: 'Identity, art direction, film' },
       { label: 'For', value: 'Tent houses and function rental shops' },
@@ -62,12 +68,11 @@ export const brands: CaseStudy[] = [
     film: {
       title: 'VizhaBook launch film',
       kicker: 'Launch film',
-      desktop: { src: `${V}/launch.mp4`, poster: `${V}/launch-poster.jpg`, length: '0:41' },
-      mobile: { src: `${V}/launch-tall.mp4`, poster: `${V}/launch-tall-poster.jpg`, length: '0:41' },
+      desktop: { src: `${V}/film.mp4`, poster: `${V}/film-poster.jpg`, length: '1:29' },
     },
     facts: {
       problem: 'Rental shops run on paper, and most software for them looks like software.',
-      built: 'Logo, colour, type, motifs and a launch film.',
+      built: 'Logo, colour, type, motifs, characters, a launch film and the Google Play set.',
       outcome: 'One identity across the app, the website, the bills and the film.',
       highlights: [
         { value: '6', label: 'languages in one type system' },
@@ -79,11 +84,25 @@ export const brands: CaseStudy[] = [
     brand: {
       world: 'vizhabook',
       line: 'Everything you rent out, accounted for.',
+      story: {
+        title: 'The promise is a warm dinner.',
+        body: 'The film is told by a son or daughter watching their father. The app only appears halfway. First you see what the paperwork costs him, and at the end, what he gets back.',
+        frames: [
+          { src: `${V}/story/4.webp`, at: 34, note: 'His dinner goes cold.', big: true },
+          { src: `${V}/story/8.webp`, at: 80, note: 'My father eats with us.', big: true },
+          { src: `${V}/story/1.webp`, at: 1, note: 'The guests go home, happy.' },
+          { src: `${V}/story/2.webp`, at: 7, note: 'But his night has just started.' },
+          { src: `${V}/story/3.webp`, at: 22, note: 'What is missing? He does not know.' },
+          { src: `${V}/story/5.webp`, at: 42, note: 'One app, easy for every age.' },
+          { src: `${V}/story/6.webp`, at: 54, note: 'Every item is tracked.' },
+          { src: `${V}/story/7.webp`, at: 74, note: 'Tonight, no checking.' },
+        ],
+      },
       idea: {
         title: 'The tent and the ledger are the same shape.',
         body: 'Vizha is Tamil for festival. The shops behind every festival run on two things: the tent they put up and the book they write it all down in. Open the book, stand it on its edge, and it becomes the tent.',
         parts: [
-          { title: 'The lamp', body: 'Lit before the guests arrive. In the film it is the first part of the logo to appear.' },
+          { title: 'The lamp', body: 'Lit before the guests arrive. It is the one point of light the whole mark hangs from.' },
           { title: 'The roof', body: 'Four pages, two in cream and two in gold, folded from one ridge.' },
           { title: 'The open book', body: 'The lower edge is a page turning. It holds everything above it.' },
         ],
@@ -96,6 +115,12 @@ export const brands: CaseStudy[] = [
         icon: `${V}/icon.svg`,
         clear: 'Keep the width of one roof page clear on every side.',
         min: 'Never smaller than 20 px. Below that, use one colour.',
+        sum: [
+          { name: 'Lamp', src: `${V}/part-lamp.svg`, size: 26 },
+          { name: 'Tent', src: `${V}/part-roof.svg`, size: 44 },
+          { name: 'Account book', src: `${V}/part-book.svg`, size: 17 },
+          { name: 'VizhaBook', src: `${V}/mark.svg`, size: 58 },
+        ],
       },
       palette: {
         title: 'Wedding plum, lit by gold.',
@@ -107,6 +132,12 @@ export const brands: CaseStudy[] = [
           { name: 'Lamp gold', hex: '#EDC574', role: 'What is chosen, and money', share: 2.2 },
           { name: 'Brass', hex: '#D9A441', role: 'Lines and charts', share: 1.2 },
           { name: 'Table cloth', hex: '#F7F5F2', role: 'Every working screen', share: 3.4 },
+        ],
+        pairs: [
+          { ground: '#1D0510', text: '#EDC574', words: 'Function', use: 'Film and covers' },
+          { ground: '#7A1440', text: '#FFFFFF', words: 'Booking', use: 'Buttons' },
+          { ground: '#EDC574', text: '#3D0A20', words: '₹7,750', use: 'Money' },
+          { ground: '#F7F5F2', text: '#7A1440', words: 'Returns', use: 'Links' },
         ],
       },
       type: {
@@ -125,9 +156,35 @@ export const brands: CaseStudy[] = [
       },
       signature: {
         title: 'The inside of the tent, at night.',
-        body: 'Pleated cloth falling from one point, and strings of lamps that come on one by one. It opens the website, closes the film and sits behind the logo.',
+        body: 'Pleated cloth falling from one point, and strings of lamps that come on one by one. It opens the website, runs through the film and sits behind the logo.',
       },
-      use: { title: 'From the phone to the front door.', body: 'App screens and the bill are the real product. The card and the arch are proposals that show how far the identity stretches.' },
+      people: {
+        title: 'One shop. Every age.',
+        body: 'Four people run the shop, so four people carry the brand. Each stands in a wedding arch, drawn flat and calm, and the same faces appear in the film, on the website and in the store.',
+        cast: [
+          { who: 'founder', title: 'Father runs the shop.', after: 'His evening is free.' },
+          { who: 'mother', title: 'Mother collects the money.', after: 'Money comes with fewer calls.' },
+          { who: 'daughter', title: 'Daughter takes orders from anywhere.', after: 'She books it on the same call.' },
+          { who: 'worker', title: 'The driver brings the items back.', after: 'He counts on his phone.' },
+        ],
+      },
+      store: {
+        title: 'One promise on every screen.',
+        body: 'The Google Play set moves between plum, gold and table cloth, so the row reads as one piece. Every headline is something a shop owner would say out loud.',
+        icon: `${V}/icon.svg`,
+        feature: `${V}/store/feature.webp`,
+        shots: [
+          { src: `${V}/store/1.webp`, alt: 'Every item. Every rupee. In one app.' },
+          { src: `${V}/store/2.webp`, alt: 'No need to call and ask. One person writes it. Everyone sees it.' },
+          { src: `${V}/store/3.webp`, alt: 'See what is free before you say yes.' },
+          { src: `${V}/store/4.webp`, alt: 'Know what is missing, same day.' },
+          { src: `${V}/store/5.webp`, alt: 'Send the bill on WhatsApp.' },
+          { src: `${V}/store/6.webp`, alt: 'Take the money. Send the paid bill.' },
+          { src: `${V}/store/7.webp`, alt: 'Big letters, easy for elders.' },
+          { src: `${V}/store/8.webp`, alt: 'Use it in your own language. Tamil, Hindi, Telugu, Kannada, Malayalam, English.' },
+        ],
+      },
+      use: { title: 'From the phone to the front door.', body: 'The bill is the real product. The banner, the arch and the card are proposals that show how far the identity stretches.' },
       voice: {
         title: 'Say it the way the shop would.',
         pairs: [
@@ -176,6 +233,20 @@ export const brands: CaseStudy[] = [
     brand: {
       world: 'kuralio',
       line: 'Know the *why* behind every customer answer.',
+      story: {
+        title: 'Fine tells you nothing.',
+        body: 'The film starts cold and empty, with typed answers that say nothing. When the orb arrives, colour and voices come with it, and the same question finally gets a real answer.',
+        frames: [
+          { src: `${K}/story/2.webp`, at: 7, note: 'Typed: fine, okay, it was fine.', big: true },
+          { src: `${K}/story/7.webp`, at: 47, note: 'Spoken: what is good, and what to fix.', big: true },
+          { src: `${K}/story/1.webp`, at: 0, note: 'Your score just dropped.' },
+          { src: `${K}/story/3.webp`, at: 16, note: 'People don’t type the why.' },
+          { src: `${K}/story/4.webp`, at: 22, note: 'The orb fills the screen.' },
+          { src: `${K}/story/5.webp`, at: 32, note: 'Your customer taps, and talks.' },
+          { src: `${K}/story/6.webp`, at: 35, note: 'It listens in real time.' },
+          { src: `${K}/story/8.webp`, at: 64, note: 'Know the why.' },
+        ],
+      },
       idea: {
         title: 'Survey tools look like forms. This one had to sound like a person.',
         body: 'People open up to someone who listens. So the identity is built from warmth and voice: a letter with a sound wave inside it, colour taken from an ember, and an orb that moves when somebody speaks.',
@@ -193,6 +264,11 @@ export const brands: CaseStudy[] = [
         icon: `${K}/mark.svg`,
         clear: 'Keep the height of the wave clear on every side.',
         min: 'Never smaller than 16 px. In print, 5 mm.',
+        sum: [
+          { name: 'Voice', src: `${K}/part-wave.svg`, size: 30 },
+          { name: 'Letter', src: `${K}/part-k.svg`, size: 48 },
+          { name: 'Kuralio', src: `${K}/mark.svg`, size: 48 },
+        ],
       },
       palette: {
         title: 'Ember, on warm paper.',
@@ -205,6 +281,12 @@ export const brands: CaseStudy[] = [
           { name: 'Ink', hex: '#14161A', role: 'Words', share: 2.6 },
           { name: 'Praise', hex: '#0B5D4B', role: 'What people liked', share: 1.6 },
           { name: 'Problem', hex: '#B3261E', role: 'What to fix', share: 1.6 },
+        ],
+        pairs: [
+          { ground: '#FFFAF5', text: '#C2410C', words: 'Why', use: 'The word that matters' },
+          { ground: '#C2410C', text: '#FFFFFF', words: 'Speak', use: 'Buttons' },
+          { ground: '#E3F1EC', text: '#0B5D4B', words: 'Clear', use: 'Praise' },
+          { ground: '#FBE9E7', text: '#B3261E', words: 'Missing', use: 'Problems' },
         ],
       },
       type: {

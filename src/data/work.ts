@@ -55,7 +55,8 @@ export type Film = {
   title: string
   kicker: string
   desktop: { src: string; poster: string; length: string }
-  mobile: { src: string; poster: string; length: string }
+  /** a cut made for phones. Without one, phones get the wide film */
+  mobile?: { src: string; poster: string; length: string }
   /** short silent loop for the home page card */
   preview?: string
 }

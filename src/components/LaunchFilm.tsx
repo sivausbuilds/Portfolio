@@ -39,7 +39,11 @@ export function LaunchFilm({ film }: { film: Film }) {
   const [ui, setUi] = useState(true)
   const [full, setFull] = useState(false)
 
-  const cut = tall ? film.mobile : film.desktop
+  // a still from the wide film was pressed: show that cut, even on a phone
+  const [wide, setWide] = useState(false)
+  const startAt = useRef<number | null>(null)
+  const upright = tall && !!film.mobile && !wide
+  const cut = upright && film.mobile ? film.mobile : film.desktop
 
   useEffect(() => {
     const mq = window.matchMedia(TALL)
@@ -129,12 +133,31 @@ export function LaunchFilm({ film }: { film: Film }) {
     }
   }, [cut.src])
 
-  // "Watch the launch film" in the page hero
+  // "Watch the launch film" in the page hero. A number in `detail` starts it from that second
   useEffect(() => {
-    const on = () => play()
+    const on = (e: Event) => {
+      const at = (e as CustomEvent<number | null>).detail
+      if (typeof at === 'number') {
+        if (upright) {
+          startAt.current = at
+          setWide(true)
+          return
+        }
+        if (video.current) video.current.currentTime = at
+      }
+      play()
+    }
     window.addEventListener(FILM_PLAY_EVENT, on)
     return () => window.removeEventListener(FILM_PLAY_EVENT, on)
-  }, [play])
+  }, [play, upright])
+
+  // the wide cut has replaced the phone cut: carry on from the chosen second
+  useEffect(() => {
+    if (startAt.current === null || !video.current) return
+    video.current.currentTime = startAt.current
+    startAt.current = null
+    play()
+  }, [cut.src, play])
 
   useEffect(() => () => window.clearTimeout(hideTimer.current), [])
 
@@ -165,7 +188,7 @@ export function LaunchFilm({ film }: { film: Film }) {
   return (
     <div
       ref={wrap}
-      className={`film ${tall ? 'film--tall' : ''} ${full ? 'is-full' : ''} ${started && playing && !ui ? 'is-idle' : ''}`}
+      className={`film ${upright ? 'film--tall' : ''} ${full ? 'is-full' : ''} ${started && playing && !ui ? 'is-idle' : ''}`}
       tabIndex={0}
       role="region"
       aria-label={`${film.title}, video with sound`}
