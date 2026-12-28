@@ -5,8 +5,10 @@ import type { Brand, Swatch } from '../data/brands'
 import { navigate } from '../lib/router'
 import { scrollTo } from '../lib/smooth'
 import { Arch, Orb, Tent, Wave } from './BrandArt'
+import { Construction, Misuse, Pairs, People, StorePage, Story, Sum } from './BrandKit'
 import { Contact } from './Contact'
 import { Arrow } from './Header'
+import { DRAWN } from './BrandPeople'
 import { FILM_PLAY_EVENT, LaunchFilm } from './LaunchFilm'
 import { AutoVideo } from './Media'
 import { plain, Rich } from './Rich'
@@ -38,6 +40,8 @@ export function BrandPage({ item, brand }: { item: CaseStudy; brand: Brand }) {
         </section>
       )}
 
+      <Story story={brand.story} />
+
       <section className="bp-sec bp-idea">
         <div className="bp-wrap">
           <Up>
@@ -45,7 +49,7 @@ export function BrandPage({ item, brand }: { item: CaseStudy; brand: Brand }) {
           </Up>
           <div className="bp-idea__row">
             <Up className="bp-idea__mark">
-              <img src={brand.logo.mark} alt={`${item.name} symbol`} />
+              <Construction brand={brand} />
             </Up>
             <div>
               <Up>
@@ -67,6 +71,7 @@ export function BrandPage({ item, brand }: { item: CaseStudy; brand: Brand }) {
       <section className="bp-sec bp-logo">
         <div className="bp-wrap">
           <Head title={brand.logo.title} body={brand.logo.body} />
+          <Sum brand={brand} />
           <div className="bp-logos">
             <Up className="bp-tile bp-tile--light bp-tile--wide">
               <Lockup world={brand.world} tone="dark" />
@@ -97,6 +102,7 @@ export function BrandPage({ item, brand }: { item: CaseStudy; brand: Brand }) {
               <p>{brand.logo.min}</p>
             </Up>
           </div>
+          <Misuse brand={brand} />
         </div>
       </section>
 
@@ -105,11 +111,16 @@ export function BrandPage({ item, brand }: { item: CaseStudy; brand: Brand }) {
           <Head title={brand.palette.title} body={brand.palette.body} />
         </div>
         <Palette swatches={brand.palette.swatches} />
+        <Pairs pairs={brand.palette.pairs} ratio={ratio} />
       </section>
 
       <Type brand={brand} />
 
+      {brand.people && <People people={brand.people} />}
+
       <Signature brand={brand} />
+
+      {brand.store && <StorePage store={brand.store} />}
 
       <section className="bp-sec bp-use">
         <div className="bp-wrap">
@@ -117,6 +128,8 @@ export function BrandPage({ item, brand }: { item: CaseStudy; brand: Brand }) {
           {brand.world === 'vizhabook' ? <VizhaUse /> : <KuralioUse />}
         </div>
       </section>
+
+      <div className="bp-pattern" aria-hidden />
 
       <section className="bp-sec bp-voice">
         <div className="bp-wrap">
@@ -168,7 +181,7 @@ export function BrandPage({ item, brand }: { item: CaseStudy; brand: Brand }) {
 }
 
 /** Rises into place the first time it is seen. */
-function Up({ children, className, delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
+export function Up({ children, className, delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   return (
     <motion.div
       className={className}
@@ -182,7 +195,7 @@ function Up({ children, className, delay = 0 }: { children: ReactNode; className
   )
 }
 
-function Head({ title, body }: { title: string; body: string }) {
+export function Head({ title, body }: { title: string; body: string }) {
   return (
     <Up className="bp-head">
       <h2 className="bp-h">{title}</h2>
@@ -432,10 +445,18 @@ function VizhaUse() {
   return (
     <div className="bp-grid">
       <Up className="bp-cell bp-cell--a">
-        <Phone className="is-back"><img src={`${V}/set-ta-1-l.webp`} alt="VizhaBook home screen in Tamil, with larger text" loading="lazy" /></Phone>
-        <Phone><img src={`${V}/set-en-0-l.webp`} alt="VizhaBook home screen in English" loading="lazy" /></Phone>
-        <Phone className="is-back is-right"><img src={`${V}/set-hi-0-d.webp`} alt="VizhaBook home screen in Hindi, dark" loading="lazy" /></Phone>
-        <Tag>Real screens</Tag>
+        <Tent />
+        <div className="bp-banner">
+          <Lockup world="vizhabook" tone="light" />
+          <p>Every item. Every rupee.<br />In one app.</p>
+        </div>
+        <div className="bp-banner__cast" aria-hidden>
+          {(['founder', 'mother', 'daughter', 'worker'] as const).map((who) => {
+            const Figure = DRAWN[who]
+            return <svg key={who} viewBox="0 60 300 340"><Figure /></svg>
+          })}
+        </div>
+        <Tag>Shop banner, proposal</Tag>
       </Up>
       <Up className="bp-cell bp-cell--b" delay={0.08}>
         <Arch />

@@ -133,7 +133,7 @@ const arch = (inset = 0) => {
   const d = mid - ex
   return `M${inset} ${H}V${foot}${left}C${ex + d * 0.1} ${ey - 62} ${mid - d * 0.2} ${tip + 46} ${mid} ${tip}C${mid + d * 0.2} ${tip + 46} ${W - ex - d * 0.1} ${ey - 62} ${W - ex} ${ey}${right}V${H}Z`
 }
-const ARCH = [0, 30, 46].map(arch)
+export const ARCH = [0, 30, 46].map(arch)
 
 export function Arch() {
   return (
