@@ -3377,8 +3377,15 @@ button.btn { font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; 
   .bud__row { grid-template-columns: 1fr; gap: 6px; }
 }
 
+/* five filters have to fit one phone row: drop the counts, then scroll if still too wide */
+@media (max-width: 480px) {
+  .segmented { max-width: 100%; }
+  .segmented > .glass__content { overflow-x: auto; scrollbar-width: none; }
+  .segmented__count { display: none; }
+  .segmented__btn { padding: 0 9px; }
+}
 @media (max-width: 380px) {
-  .segmented__btn { padding: 0 8px; font-size: 12.5px; }
+  .segmented__btn { padding: 0 7px; font-size: 12.5px; }
 }
 
 /* ───────────────────────── Launch film ───────────────────────── */

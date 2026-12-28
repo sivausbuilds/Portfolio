@@ -3,6 +3,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useEffect, useLayoutEffect } from 'react'
 import { About } from './components/About'
 import { CaseStudyPage } from './components/CaseStudyPage'
+import { BrandPage } from './components/BrandPage'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { GlassFilter } from './components/LiquidGlass'
@@ -36,7 +37,7 @@ export default function App() {
           animate={{ opacity: 1, transition: { duration: 0.6 } }}
           exit={{ opacity: 0, y: -24, transition: { duration: 0.45, ease: [0.65, 0, 0.35, 1] } }}
         >
-          <Page>{isResume ? <Resume /> : item ? <CaseStudyPage item={item} /> : <Home />}</Page>
+          <Page>{isResume ? <Resume /> : item?.brand ? <BrandPage item={item} brand={item.brand} /> : item ? <CaseStudyPage item={item} /> : <Home />}</Page>
           <Footer />
         </motion.main>
       </AnimatePresence>

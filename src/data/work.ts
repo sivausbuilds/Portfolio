@@ -16,7 +16,7 @@
     Finly, Google Forms, OutX, WhatsApp · full write-ups from Notion
 */
 
-export type Category = 'E-commerce' | 'Product' | 'Growth'
+export type Category = 'E-commerce' | 'Product' | 'Growth' | 'Branding'
 
 export type Media =
   | { kind: 'video'; src: string; poster?: string }
@@ -94,9 +94,12 @@ export type CaseStudy = {
   /** press credit shown in the hero */
   press?: 'vogue' | 'radio'
   chapters: Chapter[]
+  /** brand identity projects render with BrandPage instead of the case-study template */
+  brand?: Brand
 }
 
 import { kuralio } from './kuralio'
+import { brands, type Brand } from './brands'
 
 const VARAK = '/work/varak'
 const OFFNORTH = '/work/offnorth'
@@ -278,6 +281,7 @@ export const work: CaseStudy[] = [
     ],
   },
 
+  ...brands,
   {
     slug: 'solxi',
     name: 'SolXi',
